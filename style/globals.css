@@ -19,7 +19,7 @@ body {
     margin: 0;
     padding: 0;
     background: linear-gradient(45deg, #2e0000, #a9701a);
-    background-size: 400% 400%;
+    background-size: 800% 800%;
     animation: background-gradient 10s ease infinite;
 }
 @keyframes background-gradient {
