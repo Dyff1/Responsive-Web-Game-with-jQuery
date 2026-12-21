@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Jim+Nightshade&family=Jost:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --title-font: "Jim Nightshade", cursive, -apple-system;
+    --primary-font: "Jost", sans-serif;
+
+    --primary-title-size: 3rem;
+    --primary-text-size: 1.5rem;
+    --small-text-size: 1rem;
+
+    --global-border: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(45deg, #2e0000, #a9701a);
+    background-size: 400% 400%;
+    animation: background-gradient 10s ease infinite;
+}
+@keyframes background-gradient {
+  0% {
+    background-position: 0 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+@-webkit-keyframes background-gradient {
+  0% {
+    background-position: 0 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.center {
+    display: flex;
+    align-items: center;
+    margin: auto;
+    text-align: center;
+    justify-content: center;
+}
+
+.user__input {
+    font-size: var(--small-text-size);
+    font-family: var(--primary-font);
+    max-width: 25%;
+}
+
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.main__header {
+    max-width: 90%;
+}
+
+.bread__text {
+    text-align: center;
+    font-size: var(--primary-text-size);
+    font-family: var(--primary-font);
+}
+
+.input__area {
+    margin: 20px auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.button {
+    margin: auto;
+    border: 0;
+    line-height: 2.5;
+    padding: 0 20px;
+    font-size: var(--primary-text-size);
+    font-family: var(--primary-font);
+    text-align: center;
+    color: white;
+    text-shadow: 1px 1px 1px black;
+    border-radius: 10px;
+    background-color: #9c5e52;
+    background-image: linear-gradient(
+        to top left,
+        rgb(0 0 0 / 0.2),
+        rgb(0 0 0 / 0.2) 30%,
+        transparent
+    );
+}
+
+.button:hover {
+  background-color: #572217;
+}
+
+.attemps__toggle {
+    position: fixed;
+    font-size: var(--primary-text-size);
+    font-family: var(--primary-font);
+    bottom: 50px;
+    right: 50px;
+}
+
+.attemps__toggle__text {
+   font-size: var(--primary-text-size);
+   font-family: var(--primary-font);
+}
+
+.hidden {
+    display: none;
+}
+
+.audios {
+    display: flex;
+    flex-direction: column;
+}
+
+.player {
+    margin: 0 auto;
+    max-width: 60%;
+}
