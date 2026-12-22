@@ -131,3 +131,9 @@ body {
     margin: 0 auto;
     max-width: 60%;
 }
+
+.game__buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+}
