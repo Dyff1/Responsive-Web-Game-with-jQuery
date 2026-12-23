@@ -1,11 +1,12 @@
 $(()=>{
 const soundsArray = [
-    ["A-note", "./audio/A-note.mp3"],
-    ["B-note", "./audio/B-note.mp3"],
-    ["D-note", "./audio/D-note.mp3"],
-    ["E-note", "./audio/E-note.mp3"],
-    ["G-note", "./audio/G-note.mp3"]    
+    ["A-note", "./audio/A-note.mp3", false],
+    ["B-note", "./audio/B-note.mp3", false],
+    ["D-note", "./audio/D-note.mp3", false],
+    ["E-note", "./audio/E-note.mp3", false],
+    ["G-note", "./audio/G-note.mp3", false]    
 ];
+let randomNote = "";
 const gameArea = $(".game")
 const inputArea = $(".start")
 const globalText = $("<p>")
@@ -13,13 +14,14 @@ const gameButtons = $(".game__buttons")
 const globalButton = $("<button type=button>")
 globalButton.addClass("button")
 
-const randomNumberSelector = () => {
+const randomNoteSelector = () => {
     let randomNumber = Math.floor(Math.random() * soundsArray.length)
-    let randomNote = soundsArray[randomNumber]
-    console.log(randomNote)
+    randomNote = soundsArray[randomNumber]
+    console.log(`Random note is ${randomNote}`)
     const note = $(`<audio controls> <source src=${randomNote[1]} type=audio/mp3>`)
     gameArea.append(note)
 }
+
 const startButton = () => {
     const gameStartButton = globalButton.clone()
     gameStartButton.text("Start game")
@@ -29,8 +31,6 @@ const startButton = () => {
 
 const guessButtons = () => {
     $(soundsArray).each((index, item)=> {
-        console.log(index)
-        console.log(item)
         const noteButton = globalButton.clone()
         noteButton.attr('id', `${item[0]}`)
         noteButton.text(`${item[0]}`)
@@ -57,6 +57,17 @@ const gamePlayText = ()=> {
     $(".main__header").append(guessNoteText);
 }
 
+const noteMatch = () => {
+    console.log($(".game__buttons").children())
+    console.log($(".game__buttons").children().each((index, item)=> {
+        if ($(item).attr("id") === randomNote[0]) {
+            console.log(`${randomNote[0]} is a match`)
+            randomNote[2] = true
+            console.log(randomNote)
+        }
+    })
+)}
+
 const startCycle = ()=> {
     for (let i = 0; i < 1; i++) {
         startButton()
@@ -71,8 +82,10 @@ $("#start-button").on("click", ()=> {
     $(".bread__text").addClass("hidden")
     $(".game").removeClass("hidden")
     gamePlayText()
-    randomNumberSelector()
+    randomNoteSelector()
     guessButtons()
+    noteMatch()
 })
+
 
 })
