@@ -113,6 +113,8 @@ const noteMatch = () => {
         if ($(object.target).attr("id") === randomNote[0]) {
             resultsText(true)
             console.log("Match!")
+            $(".game__buttons").slideUp(2000)
+            $("#note-text").fadeOut(2000)
         } else {
             resultsText(false)
             console.log("Wrong")
