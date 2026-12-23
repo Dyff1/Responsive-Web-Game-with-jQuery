@@ -102,20 +102,19 @@ body {
 }
 
 .button:hover {
-  background-color: #572217;
+    background-color: #572217;
 }
 
-.attemps__toggle {
+.attemps__button {
     position: fixed;
-    font-size: var(--primary-text-size);
-    font-family: var(--primary-font);
-    bottom: 50px;
-    right: 50px;
+    right: 10px;
+    bottom: 10px;
 }
 
-.attemps__toggle__text {
-   font-size: var(--primary-text-size);
-   font-family: var(--primary-font);
+.attemps__text {
+    position: fixed;
+    right: 30px;
+    bottom: 60px;
 }
 
 .hidden {
