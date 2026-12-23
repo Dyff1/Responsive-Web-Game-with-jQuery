@@ -6,6 +6,7 @@ const soundsArray = [
     ["E-note", "./audio/E-note.mp3", false],
     ["G-note", "./audio/G-note.mp3", false]    
 ];
+
 let randomNote = "";
 const gameArea = $(".game")
 const inputArea = $(".start")
@@ -119,6 +120,5 @@ $("#start-button").on("click", ()=> {
     noteMatch()
     console.log($(".game__buttons").children())
 })
-
 
 })
