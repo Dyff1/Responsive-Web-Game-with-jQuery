@@ -29,6 +29,18 @@ const startButton = () => {
     inputArea.append(gameStartButton)
 }
 
+const resultsTextCreation = () => {
+    const wrongGuess = globalText.clone()
+    wrongGuess.attr('id', 'wrong-guess')
+    wrongGuess.addClass("bread__text hidden")
+    const rightGuess = globalText.clone()
+    rightGuess.attr('id', 'right-guess')
+    rightGuess.addClass("bread__text hidden")
+    wrongGuess.text("Guess is wrong!")
+    rightGuess.text("Guess is right!")
+    $(".main__header").append(wrongGuess, rightGuess)
+}
+
 const guessButtons = () => {
     $(soundsArray).each((index, item)=> {
         const noteButton = globalButton.clone()
@@ -49,12 +61,21 @@ const gameInfoText = () => {
     $(".main__header").prepend(infoText);
 }
 
-const gamePlayText = ()=> {
+const gamePlayText = () => {
     const guessNoteText = globalText.clone()
     guessNoteText.text('Guess the right note, that is being played!')
     guessNoteText.addClass("bread__text")
     guessNoteText.attr('id', 'note-text')
     $(".main__header").append(guessNoteText);
+}
+
+const resultsText = (state) => {
+    if (state === false) {
+        $("#wrong-guess").removeClass("hidden")
+    } else if (state === true) {
+        $("#wrong-guess").addClass("hidden")
+        $("#right-guess").removeClass("hidden")
+    }
 }
 
 const noteMatch = () => {
@@ -69,8 +90,10 @@ const noteMatch = () => {
     $(".game__buttons").children().on("click", (object)=> {
         console.log("Click")
         if ($(object.target).attr("id") === randomNote[0]) {
+            resultsText(true)
             console.log("Match!")
         } else {
+            resultsText(false)
             console.log("Wrong")
         }
     })
@@ -79,6 +102,7 @@ const noteMatch = () => {
 const startCycle = ()=> {
     for (let i = 0; i < 1; i++) {
         startButton()
+        resultsTextCreation()
     }
 }
 
