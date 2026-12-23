@@ -58,15 +58,23 @@ const gamePlayText = ()=> {
 }
 
 const noteMatch = () => {
-    console.log($(".game__buttons").children())
-    console.log($(".game__buttons").children().each((index, item)=> {
+    //I thougt i needed this function but while building this note matching functionality it's not nessecery. I keep it tho for now!
+    $(".game__buttons").children().each((index, item)=> {
         if ($(item).attr("id") === randomNote[0]) {
             console.log(`${randomNote[0]} is a match`)
             randomNote[2] = true
-            console.log(randomNote)
         }
     })
-)}
+
+    $(".game__buttons").children().on("click", (object)=> {
+        console.log("Click")
+        if ($(object.target).attr("id") === randomNote[0]) {
+            console.log("Match!")
+        } else {
+            console.log("Wrong")
+        }
+    })
+}
 
 const startCycle = ()=> {
     for (let i = 0; i < 1; i++) {
@@ -85,6 +93,7 @@ $("#start-button").on("click", ()=> {
     randomNoteSelector()
     guessButtons()
     noteMatch()
+    console.log($(".game__buttons").children())
 })
 
 
