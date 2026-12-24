@@ -18,6 +18,7 @@ globalButton.addClass("button")
 globalText.addClass("bread__text hidden")
 
 const randomNoteSelector = () => {
+    randomNote = ""
     let randomNumber = Math.floor(Math.random() * soundsArray.length)
     randomNote = soundsArray[randomNumber]
     console.log(`Random note is ${randomNote}`)
@@ -33,11 +34,19 @@ const attempsTextCreation = () => {
     $(".attemps").append(attempText)
 }
 
-const startButton = () => {
+const startButtonCreation = () => {
     const gameStartButton = globalButton.clone()
     gameStartButton.text("Start game")
     gameStartButton.attr('id', 'start-button')
     inputArea.append(gameStartButton)
+}
+
+const againButtonCreation = () => {
+    const playAgain = globalButton.clone()
+    playAgain.text("Play again?")
+    playAgain.attr('id', 'again-button')
+    playAgain.addClass("hidden")
+    inputArea.append(playAgain)
 }
 
 const guessButtons = () => {
@@ -49,7 +58,7 @@ const guessButtons = () => {
     })
 }
 
-const attempsButton = () => {
+const attempsButtonCreation = () => {
     const attempsButtonCreation = globalButton.clone()
     attempsButtonCreation.text("Show attemps")
     attempsButtonCreation.attr('id', 'attemp-button')
@@ -115,6 +124,9 @@ const noteMatch = () => {
             console.log("Match!")
             $(".game__buttons").slideUp(2000)
             $("#note-text").fadeOut(2000)
+            $("#again-button").delay(2000).fadeIn(0).queue(()=> {
+                $("#again-button").removeClass("hidden")
+            })
         } else {
             resultsText(false)
             console.log("Wrong")
@@ -124,10 +136,11 @@ const noteMatch = () => {
 
 const startCycle = ()=> {
     for (let i = 0; i < 1; i++) {
-        startButton()
+        startButtonCreation()
         resultsTextCreation()
         attempsTextCreation()
-        attempsButton()
+        attempsButtonCreation()
+        againButtonCreation()
     }
 }
 
@@ -147,6 +160,12 @@ $("#start-button").on("click", ()=> {
 
 $("#attemp-button").on("click", ()=> {
     $("#attemps-text").toggleClass("hidden")
+})
+
+$("#again-button").on("click", ()=> {
+    $("#again-button").addClass("hidden")
+    $("#note-text").fadeIn(2000)
+    randomNoteSelector()
 })
 
 })
