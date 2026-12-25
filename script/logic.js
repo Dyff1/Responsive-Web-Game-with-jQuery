@@ -42,6 +42,7 @@ const startButtonCreation = () => {
 }
 
 const againButtonCreation = () => {
+    console.log("creating again button..")
     const playAgain = globalButton.clone()
     playAgain.text("Play again?")
     playAgain.attr('id', 'again-button')
@@ -51,10 +52,10 @@ const againButtonCreation = () => {
 
 const guessButtons = () => {
     $(soundsArray).each((index, item)=> {
-        const noteButton = globalButton.clone()
+        let noteButton = globalButton.clone()
         noteButton.attr('id', `${item[0]}`)
         noteButton.text(`${item[0]}`)
-        gameButtons.append(noteButton)
+        $(".game__buttons").append(noteButton)
     })
 }
 
@@ -118,7 +119,6 @@ const noteMatch = () => {
     })
 
     $(".game__buttons").children().on("click", (object)=> {
-        console.log("Click")
         if ($(object.target).attr("id") === randomNote[0]) {
             resultsText(true)
             console.log("Match!")
@@ -163,9 +163,18 @@ $("#attemp-button").on("click", ()=> {
 })
 
 $("#again-button").on("click", ()=> {
-    $("#again-button").addClass("hidden")
+    console.log("click??")
+    $("#again-button").remove()
+    $(".game__buttons").remove()
     $("#note-text").fadeIn(2000)
+    $("audio").remove()
     randomNoteSelector()
+    const gameButtons = $("<div class=game__buttons>")
+    $(".content").append(gameButtons)
+    guessButtons()
+    againButtonCreation()
+    $("#again-button").addClass("hidden")
+    noteMatch()
 })
 
 })
