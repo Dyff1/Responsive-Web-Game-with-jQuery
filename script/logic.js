@@ -106,27 +106,18 @@ const resultsText = (state) => {
     } else if (state === true) {
         $("#wrong-guess").addClass("hidden")
         $("#right-guess").removeClass("hidden")
+        attemps++
     }
 }
 
 const noteMatch = () => {
-    //I thougt i needed this function but while building this note matching functionality it's not nessecery. I keep it tho for now!
-    $(".game__buttons").children().each((index, item)=> {
-        if ($(item).attr("id") === randomNote[0]) {
-            console.log(`${randomNote[0]} is a match`)
-            randomNote[2] = true
-        }
-    })
-
     $(".game__buttons").children().on("click", (object)=> {
         if ($(object.target).attr("id") === randomNote[0]) {
             resultsText(true)
             console.log("Match!")
             $(".game__buttons").slideUp(2000)
             $("#note-text").fadeOut(2000)
-            $("#again-button").delay(2000).fadeIn(0).queue(()=> {
-                $("#again-button").removeClass("hidden")
-            })
+            $("#again-button").show(2000)
         } else {
             resultsText(false)
             console.log("Wrong")
@@ -164,7 +155,7 @@ $("#attemp-button").on("click", ()=> {
 
 $("#again-button").on("click", ()=> {
     console.log("click??")
-    $("#again-button").remove()
+    $("#again-button").hide(2000)
     $(".game__buttons").remove()
     $("#note-text").fadeIn(2000)
     $("audio").remove()
@@ -172,8 +163,6 @@ $("#again-button").on("click", ()=> {
     const gameButtons = $("<div class=game__buttons>")
     $(".content").append(gameButtons)
     guessButtons()
-    againButtonCreation()
-    $("#again-button").addClass("hidden")
     noteMatch()
 })
 
