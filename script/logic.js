@@ -63,7 +63,7 @@ const attempsButtonCreation = () => {
     const attempsButtonCreation = globalButton.clone()
     attempsButtonCreation.text("Show attemps")
     attempsButtonCreation.attr('id', 'attemp-button')
-    attempsButtonCreation.addClass("attemps__button")
+    attempsButtonCreation.addClass("attemps__button hidden")
     $(".attemps").append(attempsButtonCreation)
 }
 
@@ -114,13 +114,11 @@ const noteMatch = () => {
     $(".game__buttons").children().on("click", (object)=> {
         if ($(object.target).attr("id") === randomNote[0]) {
             resultsText(true)
-            console.log("Match!")
             $(".game__buttons").slideUp(2000)
             $("#note-text").fadeOut(2000)
             $("#again-button").show(2000)
         } else {
             resultsText(false)
-            console.log("Wrong")
         }
     })
 }
@@ -142,11 +140,11 @@ $("#start-button").on("click", ()=> {
     $("#start-button").addClass("hidden")
     $(".bread__text").addClass("hidden")
     $(".game").removeClass("hidden")
+    $("#attemp-button").removeClass("hidden")
     gamePlayText()
     randomNoteSelector()
     guessButtons()
     noteMatch()
-    console.log($(".game__buttons").children())
 })
 
 $("#attemp-button").on("click", ()=> {
@@ -154,7 +152,6 @@ $("#attemp-button").on("click", ()=> {
 })
 
 $("#again-button").on("click", ()=> {
-    console.log("click??")
     $("#again-button").hide(2000)
     $(".game__buttons").remove()
     $("#note-text").fadeIn(2000)
