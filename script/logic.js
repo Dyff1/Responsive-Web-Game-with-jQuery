@@ -26,6 +26,11 @@ const randomNoteSelector = () => {
     gameArea.append(note)
 }
 
+const gamerTagCreation = () => {
+    const tagButton = $("<input type=text>").attr('placeholder', 'Your gamertag','id', 'gamer-tag').addClass("user__input hidden")
+    $(".content").append(tagButton)
+}
+
 const attempsTextCreation = () => {
     const attempText = globalText.clone()
     attempText.html(`Total attemps <br> <p id="point">${attemps}`)
@@ -123,9 +128,24 @@ const noteMatch = () => {
     })
 }
 
+const gamerTag = () => {
+    let isTagCreated = false
+    $(".user__input").removeClass("hidden")
+    $(".user__input").on("keypress", (enter)=> {
+        if(enter.which==13) {
+            console.log("you pressed enter")
+        }
+    })
+    $(".user__input").on("input", ()=> {
+        console.log($(".user__input").val())
+            console.log($(".user__input").val().length)
+    })
+}
+
 const startCycle = ()=> {
     for (let i = 0; i < 1; i++) {
         startButtonCreation()
+        gamerTagCreation()
         resultsTextCreation()
         attempsTextCreation()
         attempsButtonCreation()
@@ -141,6 +161,7 @@ $("#start-button").on("click", ()=> {
     $(".bread__text").addClass("hidden")
     $(".game").removeClass("hidden")
     $("#attemp-button").removeClass("hidden")
+    gamerTag()
     gamePlayText()
     randomNoteSelector()
     guessButtons()
