@@ -34,52 +34,42 @@ const gamerTagCreation = () => {
 
 const attempsTextCreation = () => {
     const attempText = globalText.clone()
-    attempText.html(`Total attemps <br> <p id="point">${attemps}`)
-    attempText.attr('id', 'attemps-text')
-    attempText.addClass("attemps__text")
+    attempText.html(`Total attemps <br> <p id="point">${attemps}`).attr('id', 'attemps-text').addClass("attemps__text")
     $(".attemps").append(attempText)
 }
 
 const startButtonCreation = () => {
     const gameStartButton = globalButton.clone()
-    gameStartButton.text("Start game")
-    gameStartButton.attr('id', 'start-button')
+    gameStartButton.text("Start game").attr('id', 'start-button')
     inputArea.append(gameStartButton)
 }
 
 const againButtonCreation = () => {
     console.log("creating again button..")
     const playAgain = globalButton.clone()
-    playAgain.text("Play again?")
-    playAgain.attr('id', 'again-button')
-    playAgain.addClass("hidden")
+    playAgain.text("Play again?").attr('id', 'again-button').addClass("hidden")
     inputArea.append(playAgain)
 }
 
 const guessButtons = () => {
     $(soundsArray).each((index, item)=> {
         let noteButton = globalButton.clone()
-        noteButton.attr('id', `${item[0]}`)
-        noteButton.text(`${item[0]}`)
+        noteButton.attr('id', `${item[0]}`).text(`${item[0]}`)
         $(".game__buttons").append(noteButton)
     })
 }
 
 const attempsButtonCreation = () => {
     const attempsButtonCreation = globalButton.clone()
-    attempsButtonCreation.text("Show attemps")
-    attempsButtonCreation.attr('id', 'attemp-button')
-    attempsButtonCreation.addClass("attemps__button hidden")
+    attempsButtonCreation.text("Show attemps").attr('id', 'attemp-button').addClass("attemps__button hidden")
     $(".attemps").append(attempsButtonCreation)
 }
 
 const resultsTextCreation = () => {
     const wrongGuess = globalText.clone()
-    wrongGuess.attr('id', 'wrong-guess')
     const rightGuess = globalText.clone()
-    rightGuess.attr('id', 'right-guess')
-    wrongGuess.text("Guess is wrong!")
-    rightGuess.text("Guess is right!")
+    wrongGuess.text("Guess is wrong!").attr('id', 'wrong-guess')
+    rightGuess.text("Guess is right!").attr('id', 'right-guess')
     $(".main__header").append(wrongGuess, rightGuess)
 }
 
@@ -89,17 +79,13 @@ const gameInfoText = () => {
     Welcome to guitar note guessing game. Games idea is simple. 
     Site selectes random note which then plays and your job is to guess what that note is.
     `);
-    infoText.addClass("input")
-    infoText.removeClass("hidden")
-    infoText.attr('id', 'info-text')
+    infoText.addClass("input").removeClass("hidden").attr('id', 'info-text')
     $(".main__header").prepend(infoText);
 }
 
 const gamePlayText = () => {
     const guessNoteText = globalText.clone()
-    guessNoteText.text(`Guess the right note ${nameTag}, that is being played!`)
-    guessNoteText.attr('id', 'note-text')
-    guessNoteText.removeClass("hidden")
+    guessNoteText.text(`Guess the right note ${nameTag}, that is being played!`).attr('id', 'note-text').removeClass("hidden")
     $(".main__header").append(guessNoteText);
 }
 
@@ -161,10 +147,8 @@ $("#start-button").on("click", ()=> {
     if (nameTag === "") {
         nameTag = "Player"
     }
-    $("#start-button").addClass("hidden")
-    $(".bread__text").addClass("hidden")
-    $(".game").removeClass("hidden")
-    $("#attemp-button").removeClass("hidden")
+    $("#start-button, .bread__text").addClass("hidden")
+    $(".game, #attemp-button").removeClass("hidden")
     $(".user__input").hide()
     gamePlayText()
     randomNoteSelector()
@@ -178,9 +162,8 @@ $("#attemp-button").on("click", ()=> {
 
 $("#again-button").on("click", ()=> {
     $("#again-button").hide(2000)
-    $(".game__buttons").remove()
+    $(".game__buttons, audio").remove()
     $("#note-text").fadeIn(2000)
-    $("audio").remove()
     randomNoteSelector()
     const gameButtons = $("<div class=game__buttons>")
     $(".content").append(gameButtons)
