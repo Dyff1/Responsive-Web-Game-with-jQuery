@@ -9,6 +9,7 @@ const soundsArray = [
 
 let randomNote = "";
 let attemps = 0;
+let nameTag = "";
 const gameArea = $(".game")
 const inputArea = $(".start")
 const globalText = $("<p>")
@@ -96,7 +97,7 @@ const gameInfoText = () => {
 
 const gamePlayText = () => {
     const guessNoteText = globalText.clone()
-    guessNoteText.text('Guess the right note, that is being played!')
+    guessNoteText.text(`Guess the right note ${nameTag}, that is being played!`)
     guessNoteText.attr('id', 'note-text')
     guessNoteText.removeClass("hidden")
     $(".main__header").append(guessNoteText);
@@ -131,14 +132,13 @@ const noteMatch = () => {
 const gamerTag = () => {
     let isTagCreated = false
     $(".user__input").removeClass("hidden")
-    $(".user__input").on("keypress", (enter)=> {
-        if(enter.which==13) {
-            console.log("you pressed enter")
-        }
-    })
     $(".user__input").on("input", ()=> {
-        console.log($(".user__input").val())
-            console.log($(".user__input").val().length)
+        let nameTagText = globalText
+        nameTagText.removeClass("hidden")
+        nameTag = ($(".user__input").val())
+        nameTagText.text(`Welcome ${nameTag}`)
+        console.log(nameTagText)
+        $(".main__header").append(nameTagText)
     })
 }
 
@@ -146,6 +146,7 @@ const startCycle = ()=> {
     for (let i = 0; i < 1; i++) {
         startButtonCreation()
         gamerTagCreation()
+        gamerTag()
         resultsTextCreation()
         attempsTextCreation()
         attempsButtonCreation()
@@ -157,11 +158,14 @@ gameInfoText()
 startCycle()
 
 $("#start-button").on("click", ()=> {
+    if (nameTag === "") {
+        nameTag = "Player"
+    }
     $("#start-button").addClass("hidden")
     $(".bread__text").addClass("hidden")
     $(".game").removeClass("hidden")
     $("#attemp-button").removeClass("hidden")
-    gamerTag()
+    $(".user__input").hide()
     gamePlayText()
     randomNoteSelector()
     guessButtons()

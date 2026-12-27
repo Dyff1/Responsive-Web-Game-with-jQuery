@@ -56,7 +56,8 @@ body {
 .user__input {
     font-size: var(--small-text-size);
     font-family: var(--primary-font);
-    max-width: 25%;
+    max-width: 100%;
+    text-align: center;
 }
 
 .main {
