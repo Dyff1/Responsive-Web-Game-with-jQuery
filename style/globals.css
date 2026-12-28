@@ -137,3 +137,23 @@ body {
     flex-direction: row;
     gap: 10px;
 }
+
+@media screen and (max-width: 768px) {
+    .game__buttons {
+        flex-wrap: wrap;
+    }
+    .button {
+        padding: 0 50px;
+    }
+    .attemps__text {
+        bottom: 20px;
+        right: 20px;
+    }
+    .attemps__button {
+        padding: 0 10px;
+        font-size: var(--small-text-size);
+    }
+    .attemps__text {
+        font-size: var(--small-text-size);
+    }
+}
