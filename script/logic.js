@@ -106,6 +106,7 @@ const noteMatch = () => {
     $(".game__buttons").children().on("click", (object)=> {
         if ($(object.target).attr("id") === randomNote[0]) {
             resultsText(true)
+            $("#right-guess").removeClass("hidden")
             $(".game__buttons").slideUp(2000)
             $("#note-text").fadeOut(2000)
             $("#again-button").show(2000)
@@ -161,6 +162,7 @@ $("#attemp-button").on("click", ()=> {
 })
 
 $("#again-button").on("click", ()=> {
+    $("#right-guess").addClass("hidden")
     $("#again-button").hide(2000)
     $(".game__buttons, audio").remove()
     $("#note-text").fadeIn(2000)
